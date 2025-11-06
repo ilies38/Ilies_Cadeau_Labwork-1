@@ -4,6 +4,8 @@ import com.tumme.scrudstudents.ui.components.TableHeader
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -15,15 +17,22 @@ import androidx.hilt.navigation.compose.hiltViewModel
 fun StudentListScreen(
     viewModel: StudentListViewModel = hiltViewModel(),
     onNavigateToForm: () -> Unit = {},
-    onNavigateToDetail: (Int) -> Unit = {}
+    onNavigateToDetail: (Int) -> Unit = {},
+    onNavigateToCourseList: () -> Unit = {}  // ← AJOUTÉ
 ) {
     val students by viewModel.students.collectAsState()
-    //val scaffoldState = rememberScaffoldState()
     val coroutineScope = rememberCoroutineScope()
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Students") })
+            TopAppBar(
+                title = { Text("Students") },
+                actions = {
+                    IconButton(onClick = onNavigateToCourseList) {
+                        Icon(Icons.Default.ArrowForward, contentDescription = "Go to Courses")
+                    }
+                }
+            )
         },
         floatingActionButton = {
             FloatingActionButton(onClick = onNavigateToForm) {
